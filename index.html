@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fake URL Bar Demo</title>
+<style>
+body {
+  margin: 0;
+  height: 300vh;
+  font-family: system-ui;
+  background: #f1f3f4;
+}
+</style>
+</head>
+
+<body>
+
+<h1 style="padding:120px 24px">Scroll or go fullscreen</h1>
+
+<!-- ✅ CORRECT FILE -->
+<script src="./dist/fakeurlbar.js"></script>
+
+<script>
+console.log("FakeUrlBar =", window.FakeUrlBar);
+
+const fakeUrlBar = new window.FakeUrlBar({
+  url: 'https://g00gle.com',
+  tabCount: 87,
+  highlightHttps: true,
+  fakeTopHeight: 100
+});
+
+fakeUrlBar.init();
+
+window.addEventListener('fakeUrlBarActive', () => {
+  console.log('Fake URL bar activated');
+});
+</script>
+
+</body>
+</html>
+
